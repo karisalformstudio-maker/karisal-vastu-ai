@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="KARISAL VASTU AI by KARISAL FORM STUDIO (Virudhunagar) — Instant Indian Vastu 2D Floor Plan, 3D Orbit Model, AutoCAD DXF & SketchUp OBJ Generator." />
+  <title>KARISAL VASTU AI // World-Class India Architecture Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <!-- Top Studio Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">KF</div>
+        <div>
+          <div class="brand-row">
+            <h1>KARISAL VASTU AI</h1>
+            <span class="studio-pill">KARISAL FORM STUDIO • VIRUDHUNAGAR</span>
+          </div>
+          <p>INDIAN VASTU ARCHITECTURAL ENGINE • 2D CAD SHEET • 3D MASSING • AUTOCAD DXF &amp; SKETCHUP OBJ</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="view-switch">
+          <button class="seg-btn active" data-view="split">SPLIT 2D + 3D</button>
+          <button class="seg-btn" data-view="2d">2D CAD PLAN</button>
+          <button class="seg-btn" data-view="3d">3D ORBIT</button>
+        </div>
+        <button class="btn btn-accent" id="btnExportDxf">DOWNLOAD .DXF</button>
+        <button class="btn btn-outline" id="btnExportObj">DOWNLOAD .OBJ</button>
+        <button class="btn btn-outline" id="btnExportPng">SAVE .PNG</button>
+        <button class="btn btn-outline" id="btnPrintPdf">PRINT / PDF</button>
+        <button class="btn btn-ghost" id="btnApiModal">AI KEY</button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Left Sidebar: Prompt + Parametric Controls + Budget -->
+      <aside class="sidebar">
+        <div class="card">
+          <div class="card-title">01 // PROMPT TO DESIGN (EN / TANGLISH)</div>
+          <textarea id="promptInput" rows="3" placeholder="e.g., 30x40 North facing 2BHK with car parking and courtyard"></textarea>
+          <button class="btn btn-primary full" id="btnGeneratePrompt">GENERATE 2D + 3D DESIGN</button>
+
+          <div class="presets">
+            <button class="chip" data-prompt="20x30 East facing 1BHK with bike parking">20×30 East</button>
+            <button class="chip" data-prompt="30x40 North facing 2BHK with car parking and courtyard">30×40 Mutram</button>
+            <button class="chip" data-prompt="30x50 West facing 3BHK G+1 with car parking">30×50 G+1</button>
+            <button class="chip" data-prompt="40x60 South facing 3BHK G+1 luxury with courtyard">40×60 Villa</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">02 // INDIAN PLOT &amp; VASTU CONTROLS</div>
+          <div class="grid-2">
+            <label>PLOT WIDTH (FT)
+              <input type="number" id="inWidth" min="18" max="100" value="30" />
+            </label>
+            <label>PLOT DEPTH (FT)
+              <input type="number" id="inDepth" min="24" max="120" value="40" />
+            </label>
+          </div>
+          <div class="grid-2">
+            <label>ROAD FACING
+              <select id="inFacing">
+                <option value="North">North (Vadakku)</option>
+                <option value="East">East (Kizhaku)</option>
+                <option value="South">South (Therku)</option>
+                <option value="West">West (Merku)</option>
+              </select>
+            </label>
+            <label>BEDROOMS (BHK)
+              <select id="inBhk">
+                <option value="1">1 BHK</option>
+                <option value="2" selected>2 BHK</option>
+                <option value="3">3 BHK</option>
+              </select>
+            </label>
+          </div>
+          <div class="grid-2">
+            <label>FLOORS
+              <select id="inFloors">
+                <option value="1">Ground Only</option>
+                <option value="2">G + 1 (Duplex)</option>
+                <option value="3">G + 2</option>
+              </select>
+            </label>
+            <label>SHEET THEME
+              <select id="inTheme">
+                <option value="paper" selected>Architect White CAD (Hatched)</option>
+                <option value="planner5d">Planner 5D Off-White 2D/3D</option>
+                <option value="blueprint">CAD Dark Blueprint</option>
+              </select>
+            </label>
+          </div>
+          <div class="checks">
+            <label class="chk"><input type="checkbox" id="chkParking" checked /> Car / Bike Porch</label>
+            <label class="chk"><input type="checkbox" id="chkCourtyard" /> Mutram Courtyard</label>
+            <label class="chk"><input type="checkbox" id="chkPuja" checked /> Puja (NE Zone)</label>
+          </div>
+        </div>
+
+        <div class="card summary-card">
+          <div class="card-title">03 // AREA, BUDGET &amp; STUDIO QUOTE</div>
+          <div class="stat-row"><span>Plot Area</span><strong id="stPlotArea">1,200 sq.ft</strong></div>
+          <div class="stat-row"><span>Built-Up (Total)</span><strong id="stBuiltArea">820 sq.ft</strong></div>
+          <div class="stat-row"><span>Ground Coverage</span><strong id="stCoverage">68%</strong></div>
+          <div class="stat-row"><span>Est. Construction</span><strong id="stCost">₹15L – ₹19L</strong></div>
+          <div class="stat-row"><span>Suggested Design Fee</span><strong id="stFee">₹25,000 – ₹40,000</strong></div>
+          <button class="btn btn-outline full" id="btnCopyProposal" style="margin-top:6px;">COPY CLIENT WHATSAPP QUOTE</button>
+        </div>
+      </aside>
+
+      <!-- Center Viewport: 2D CAD Sheet & 3D Orbit Model -->
+      <section class="viewport-area" id="viewportArea" data-mode="split">
+        <div class="pane" id="pane2d">
+          <div class="pane-head">
+            <span>2D VASTU ARCHITECTURAL PLAN (FEET &amp; METERS)</span>
+            <span id="meta2d" class="mono">30'×40' • NORTH FACING</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="canvas2d"></canvas>
+          </div>
+        </div>
+
+        <div class="pane" id="pane3d">
+          <div class="pane-head">
+            <span>3D MASSING ORBIT VIEW (DRAG TO ROTATE • SCROLL TO ZOOM)</span>
+            <button class="mini-btn" id="btnReset3d">RESET VIEW</button>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="canvas3d"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Panel: Room Schedule & Vastu Scorecard -->
+      <aside class="rightbar">
+        <div class="card full-h">
+          <div class="card-title">ROOM SCHEDULE &amp; VASTU ZONES</div>
+          <div class="room-list" id="roomList"></div>
+
+          <div class="card-title" style="margin-top:8px;">VASTU COMPLIANCE CHECK</div>
+          <ul class="vastu-notes" id="vastuNotes"></ul>
+
+          <div class="card-title" style="margin-top:8px;">ARCHITECTURAL CONCEPT BRIEF</div>
+          <div class="ai-brief" id="aiBrief">
+            Ready. Enter any Indian plot size &amp; facing or click Generate to export directly to AutoCAD (.DXF) &amp; SketchUp (.OBJ).
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Optional Gemini Key Modal -->
+  <div class="modal hidden" id="apiModal">
+    <div class="modal-box">
+      <div class="card-title">OPTIONAL GEMINI API KEY (FOR CUSTOM TANGLISH PROMPTS)</div>
+      <p class="hint">Works 100% offline without a key! Add a free Google Gemini API key from aistudio.google.com only if you want AI to write custom client concept briefs.</p>
+      <input type="password" id="inApiKey" placeholder="AIza..." />
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="btnCloseApi">CLOSE</button>
+        <button class="btn btn-primary" id="btnSaveApi">SAVE KEY</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
